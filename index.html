@@ -203,5 +203,28 @@
       <a href="#top">НАВЕРХ ↑</a>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var YM_ID = 0; // Опционально: вставьте ID счётчика Яндекс.Метрики
+      function track(name, title) {
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count({ path: "/portfolio/event/" + name, title: title || name, event: true });
+          }
+          if (YM_ID && typeof window.ym === "function") {
+            window.ym(YM_ID, "reachGoal", name);
+          }
+        } catch (_e) {}
+      }
+      document.querySelectorAll('a[href*="/deoptimization/play/"]').forEach(function (el) {
+        el.addEventListener("click", function () { track("portfolio_play", "Portfolio Play Click"); });
+      });
+      document.querySelectorAll('a[href="https://dekron.github.io/deoptimization/"]').forEach(function (el) {
+        el.addEventListener("click", function () { track("portfolio_game_page", "Portfolio Game Page Click"); });
+      });
+    })();
+  </script>
+  <script data-goatcounter="https://dekron.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
